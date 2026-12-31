@@ -36,7 +36,8 @@ DEVICE_TYPES = {
     0x1B: ThermoBeaconDevice("27", "Smart hygrometer"),
     0x30: ThermoBeaconDevice("48", "Smart hygrometer"),
 }
-MFR_IDS = set(DEVICE_TYPES)
+# Some WS23 units set the high byte, the low byte is still the device type
+MFR_IDS = {*DEVICE_TYPES, 0x0130}
 
 SERVICE_UUID = "0000fff0-0000-1000-8000-00805f9b34fb"
 
